@@ -18,23 +18,31 @@ int erro_5xx (int erro){
 
 int main(void) {
 
-    FILE *codigos = fopen("codigos.txt", "r");
+    FILE *access = fopen("access.log", "r");
 
-    if (codigos == NULL) {
+    if (access == NULL) {
         printf("Erro ao abrir o arquivo\n");
         return 1;
     }
 
+    char linha[1024]; char ip[100]; char pagina[100];
     int status;
-    int total = 0; int erros4xx = 0; int erros5xx = 0;
+    int total = 0; int erros4xx = 0; int erros5xx = 0; int linha_invalida = 0;
 
-    while(fscanf(codigos, "%d", &status) == 1) {
-        total += 1;
-        erros4xx += erro_4xx(status);
-        erros5xx += erro_5xx(status);
-    }
+    while(fgets(linha, sizeof(linha), access)) {
+            //192.0.2.10 - - [24/Dec/2026:10:00:01 -0300] "GET /index.html HTTP/1.1" 200 2326
+            if(sscanf(linha, "%100s %*s %*s %*[^]]] %*s %99s %*s %d %*d", ip, pagina, &status) == 3){
+                total += 1;
+                erros4xx += erro_4xx(status);
+                erros5xx += erro_5xx(status);
+                printf("%s %s\n", ip, pagina);
+            } else {
+                linha_invalida += 1;
+            }
+        }
+    
+    printf("Total = %d, 4xx = %d, 5xx = %d, linha invalida = %d\n", total, erros4xx, erros5xx, linha_invalida);
 
-    printf("Total = %d, 4xx = %d, 5xx = %d\n", total, erros4xx, erros5xx);
+    fclose(access);
 
-    fclose(codigos);
 }
