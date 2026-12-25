@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 
 int erro_4xx(int erro) {
 
@@ -16,6 +17,15 @@ int erro_5xx (int erro){
     return 0;
 }
 
+int ip_igual (char ips[][30], int quantidade , char ip[]){
+    for (int i = 0; i < quantidade; i++){
+        if (strcmp(ips[i], ip) == 0){
+            return i;
+        }
+    }
+    return -1;
+}
+
 int main(void) {
 
     FILE *access = fopen("access.log", "r");
@@ -25,17 +35,24 @@ int main(void) {
         return 1;
     }
 
-    char linha[1024]; char ip[100]; char pagina[100];
+    char ips[100][30]; char ip[30];
+    int quant_ips = 0; int posicao;
+    char linha[1024]; char pagina[100];
     int status;
     int total = 0; int erros4xx = 0; int erros5xx = 0; int linha_invalida = 0;
 
     while(fgets(linha, sizeof(linha), access)) {
             //192.0.2.10 - - [24/Dec/2026:10:00:01 -0300] "GET /index.html HTTP/1.1" 200 2326
-            if(sscanf(linha, "%100s %*s %*s %*[^]]] %*s %99s %*s %d %*d", ip, pagina, &status) == 3){
+            if(sscanf(linha, "%29s %*s %*s %*[^]]] %*s %99s %*s %d %*d", ip, pagina, &status) == 3){
+                posicao = ip_igual(ips, quant_ips, ip);
+                if (posicao == -1){
+                    strcpy(ips[quant_ips], ip);
+                    quant_ips++;
+                }
                 total += 1;
                 erros4xx += erro_4xx(status);
                 erros5xx += erro_5xx(status);
-                printf("%s %s\n", ip, pagina);
+                printf("%s %s %d\n", ip, pagina, posicao);
             } else {
                 linha_invalida += 1;
             }
