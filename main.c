@@ -36,6 +36,7 @@ int main(void) {
     }
 
     char ips[100][30]; char ip[30];
+    int vezes[100];
     int quant_ips = 0; int posicao;
     char linha[1024]; char pagina[100];
     int status;
@@ -48,6 +49,9 @@ int main(void) {
                 if (posicao == -1){
                     strcpy(ips[quant_ips], ip);
                     quant_ips++;
+                }
+                else{
+                    vezes[posicao]++;
                 }
                 total += 1;
                 erros4xx += erro_4xx(status);
