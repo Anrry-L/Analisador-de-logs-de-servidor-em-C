@@ -48,6 +48,7 @@ int main(void) {
                 posicao = ip_igual(ips, quant_ips, ip);
                 if (posicao == -1){
                     strcpy(ips[quant_ips], ip);
+                    vezes[quant_ips] = 1;
                     quant_ips++;
                 }
                 else{
@@ -56,11 +57,14 @@ int main(void) {
                 total += 1;
                 erros4xx += erro_4xx(status);
                 erros5xx += erro_5xx(status);
-                printf("%s %s %d\n", ip, pagina, posicao);
             } else {
                 linha_invalida += 1;
             }
         }
+
+    for (int i = 0; i < quant_ips; i++){
+        printf("%s %d\n", ips[i], vezes[i]);
+    }
     
     printf("Total = %d, 4xx = %d, 5xx = %d, linha invalida = %d\n", total, erros4xx, erros5xx, linha_invalida);
 
