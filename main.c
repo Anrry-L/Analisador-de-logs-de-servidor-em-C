@@ -47,9 +47,11 @@ int main(void) {
             if(sscanf(linha, "%29s %*s %*s %*[^]]] %*s %99s %*s %d %*d", ip, pagina, &status) == 3){
                 posicao = ip_igual(ips, quant_ips, ip);
                 if (posicao == -1){
-                    strcpy(ips[quant_ips], ip);
-                    vezes[quant_ips] = 1;
-                    quant_ips++;
+                    if (quant_ips < 100){
+                        strcpy(ips[quant_ips], ip);
+                        vezes[quant_ips] = 1;
+                        quant_ips++;
+                    }
                 }
                 else{
                     vezes[posicao]++;
