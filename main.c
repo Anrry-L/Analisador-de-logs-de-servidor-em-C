@@ -83,9 +83,9 @@ int main(void) {
             }
         }
     
-    ordernar(ips, vezes, quant_ips);
+    ordenar(ips, vezes, quant_ips);
 
-    for (int i = 0; i < quant_ips; i++){
+    for (int i = 0; i < quant_ips && i < 10; i++){
         printf("%s %d\n", ips[i], vezes[i]);
     }
     
