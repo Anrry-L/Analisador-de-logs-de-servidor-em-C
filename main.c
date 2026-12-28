@@ -26,6 +26,24 @@ int ip_igual (char ips[][30], int quantidade , char ip[]){
     return -1;
 }
 
+void ordenar(char ips[][30], int vezes[], int quantidade){
+
+    for (int i = 0; i < quantidade - 1; i++){
+        for (int j = 0; j < quantidade - 1 - i; j++){
+            if (vezes[j] < vezes[j + 1]){
+                char ip_temp[30];
+                strcpy(ip_temp, ips[j]);
+                strcpy(ips[j], ips[j + 1]);
+                strcpy(ips[j + 1], ip_temp);
+                int quant_temp = vezes[j];
+                vezes[j] = vezes[j + 1];
+                vezes[j + 1] = quant_temp;
+            }
+        }
+    }
+
+}
+
 int main(void) {
 
     FILE *access = fopen("access.log", "r");
@@ -47,20 +65,29 @@ int main(void) {
             if(sscanf(linha, "%29s %*s %*s %*[^]]] %*s %99s %*s %d %*d", ip, pagina, &status) == 3){
                 posicao = ip_igual(ips, quant_ips, ip);
                 if (posicao == -1){
-                    strcpy(ips[quant_ips], ip);
-                    quant_ips++;
+                    if (quant_ips < 100){
+                        strcpy(ips[quant_ips], ip);
+                        vezes[quant_ips] = 1;
+                        quant_ips++;
+                    }
                 }
                 else{
                     vezes[posicao]++;
                 }
+                
                 total += 1;
                 erros4xx += erro_4xx(status);
                 erros5xx += erro_5xx(status);
-                printf("%s %s %d\n", ip, pagina, posicao);
             } else {
                 linha_invalida += 1;
             }
         }
+    
+    ordenar(ips, vezes, quant_ips);
+
+    for (int i = 0; i < quant_ips && i < 10; i++){
+        printf("%s %d\n", ips[i], vezes[i]);
+    }
     
     printf("Total = %d, 4xx = %d, 5xx = %d, linha invalida = %d\n", total, erros4xx, erros5xx, linha_invalida);
 
