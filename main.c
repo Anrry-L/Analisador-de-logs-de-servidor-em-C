@@ -26,6 +26,24 @@ int ip_igual (char ips[][30], int quantidade , char ip[]){
     return -1;
 }
 
+void ordenar(char ips[][30], int vezes[], int quantidade){
+
+    for (int i = 0; i < quantidade - 1; i++){
+        for (int j = 0; j < quantidade - 1 - i; j++){
+            if (vezes[j] < vezes[j + 1]){
+                char ip_temp[30];
+                strcpy(ip_temp, ips[j]);
+                strcpy(ips[j], ips[j + 1]);
+                strcpy(ips[j + 1], ip_temp);
+                int quant_temp = vezes[j];
+                vezes[j] = vezes[j + 1];
+                vezes[j + 1] = quant_temp;
+            }
+        }
+    }
+
+}
+
 int main(void) {
 
     FILE *access = fopen("access.log", "r");
@@ -56,6 +74,7 @@ int main(void) {
                 else{
                     vezes[posicao]++;
                 }
+                
                 total += 1;
                 erros4xx += erro_4xx(status);
                 erros5xx += erro_5xx(status);
@@ -63,6 +82,8 @@ int main(void) {
                 linha_invalida += 1;
             }
         }
+    
+    ordernar(ips, vezes, quant_ips);
 
     for (int i = 0; i < quant_ips; i++){
         printf("%s %d\n", ips[i], vezes[i]);
