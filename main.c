@@ -55,16 +55,22 @@ int main(void) {
 
     char ips[100][100]; char ip[100];
     char paginas[100][100]; char pagina[100];
-    int quant_paginas = 0;
     int vezes_ip[100]; int vezes_pagina[100];
-    int quant_ips = 0; int posicao_ip; int posicao_pagina;
+    int quant_ips = 0; int posicao_ip; int quant_paginas = 0; int posicao_pagina;
     char linha[1024];
     int status;
     int total = 0; int erros4xx = 0; int erros5xx = 0; int linha_invalida = 0;
 
     while(fgets(linha, sizeof(linha), access)) {
-            //192.0.2.10 - - [24/Dec/2026:10:00:01 -0300] "GET /index.html HTTP/1.1" 200 2326
+            //192.0.2.10 - - [24/Dec/2026:10:00:01 -0300] "GET /index.html?ref=menu HTTP/1.1" 200 2326
             if(sscanf(linha, "%99s %*s %*s %*[^]]] %*s %99s %*s %d %*d", ip, pagina, &status) == 3){
+
+                for (int i = 0; pagina[i] != '\0'; i++){
+                    if (pagina[i] == '?'){
+                        pagina[i] = '\0';
+                    }
+                }
+
                 posicao_ip = procurar_iguais(ips, quant_ips, ip);
                 if (posicao_ip == -1){
                     if (quant_ips < 100){
